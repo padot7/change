@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>精美极简单位换算器 | 长度与重量换算</title>
+  <meta name="description" content="一个极简、好用、一目了然的长度与重量单位换算网页，支持英寸、英尺、厘米、毫米及克、千克、磅、盎司的实时多向同步换算。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>单位换算器</h1>
+      <p>极简好用 · 一目了然 · 实时同步</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-container">
+      <button id="tab-length" class="tab-btn active" onclick="switchTab('length')">
+        <!-- Ruler Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.3 8.11 8.11 21.3a2.92 2.92 0 0 1-4.14 0l-2.73-2.73a2.92 2.92 0 0 1 0-4.14L14.43 1.25a2.92 2.92 0 0 1 4.14 0l2.73 2.73a2.92 2.92 0 0 1 0 4.13Z"/>
+          <path d="M7 17l-1-1"/>
+          <path d="M10 14l-2-2"/>
+          <path d="M13 11l-1-1"/>
+          <path d="M16 8l-2-2"/>
+          <path d="M19 5l-1-1"/>
+        </svg>
+        长度换算
+      </button>
+      <button id="tab-weight" class="tab-btn" onclick="switchTab('weight')">
+        <!-- Scale Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m16 16 3-8 3 8c-.87.67-1.9 1-3 1s-2.13-.33-3-1Z"/>
+          <path d="m2 16 3-8 3 8c-.87.67-1.9 1-3 1s-2.13-.33-3-1Z"/>
+          <path d="M7 21h10"/>
+          <path d="M12 3v18"/>
+          <path d="M3 7h18"/>
+        </svg>
+        重量换算
+      </button>
+    </nav>
+
+    <!-- Card Wrapper -->
+    <div class="card-wrapper">
+      
+      <!-- Length Converter Card -->
+      <section id="card-length" class="converter-card active" aria-label="长度换算面板">
+        <div class="units-grid">
+          <!-- Inches -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-inch" class="input-label">英寸</label>
+              <span class="input-symbol">英寸 (in)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-inch" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-inch', this)" title="复制结果" aria-label="复制英寸">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feet -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-foot" class="input-label">英尺</label>
+              <span class="input-symbol">英尺 (ft)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-foot" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-foot', this)" title="复制结果" aria-label="复制英尺">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Centimeters -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-cm" class="input-label">厘米</label>
+              <span class="input-symbol">厘米 (cm)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-cm" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-cm', this)" title="复制结果" aria-label="复制厘米">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Millimeters -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-mm" class="input-label">毫米</label>
+              <span class="input-symbol">毫米 (mm)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-mm" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-mm', this)" title="复制结果" aria-label="复制毫米">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weight Converter Card -->
+      <section id="card-weight" class="converter-card" aria-label="重量换算面板">
+        <div class="units-grid">
+          <!-- Grams -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-g" class="input-label">克</label>
+              <span class="input-symbol">克 (g)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-g" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-g', this)" title="复制结果" aria-label="复制克">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kilograms -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-kg" class="input-label">千克</label>
+              <span class="input-symbol">千克 (kg)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-kg" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-kg', this)" title="复制结果" aria-label="复制千克">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pounds -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-lb" class="input-label">磅</label>
+              <span class="input-symbol">磅 (lb)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-lb" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-lb', this)" title="复制结果" aria-label="复制磅">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ounces -->
+          <div class="input-group">
+            <div class="input-label-container">
+              <label for="input-oz" class="input-label">盎司</label>
+              <span class="input-symbol">盎司 (oz)</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="input-oz" class="unit-input" placeholder="输入数值" step="any" min="0">
+              <button class="copy-btn" onclick="copyValue('input-oz', this)" title="复制结果" aria-label="复制盎司">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <p>在任意输入框中输入，其他单位将实时换算。</p>
+      <p>&copy; 2026 极简单位换算器. 保留所有权利.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
